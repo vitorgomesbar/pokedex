@@ -1,0 +1,209 @@
+/* ANIMAÇÕES */
+
+@keyframes title-animation {
+    from {
+        transform: translateY(-175px);
+        opacity: 0;
+    }
+
+    to {
+        transform: translateX(0px);
+        opacity: 1;
+    }
+}
+
+@keyframes credits-animation {
+    from {
+        opacity: 0;
+        transform: translateX(-375px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateX(0px);
+    }
+}
+
+@keyframes link-github-animation {
+    0% {
+        transform: translateY(0px);
+    }
+
+    50% {
+        transform: translateY(-2px);
+    }
+
+    100% {
+        transform: translateY(0px);
+    }
+}
+
+@keyframes glow {
+    from {
+        text-shadow: 0 0 5px rgb(194, 128, 255);
+    }
+
+    to {
+        text-shadow:
+            0 0 10px rgb(194, 128, 255),
+            0 0 20px rgb(194, 128, 255);
+    }
+}
+
+/* NAVEGAÇÃO */
+
+div#title {
+    text-align: center;
+    width: 100%;
+    background-color: rgb(72, 23, 118);
+    height: 150px;
+    padding: 15px;
+}
+
+#tituloHome {
+    color: white;
+    font-family: 'Pokemon-title';
+    font-weight: lighter;
+    font-size: 3em;
+    animation: title-animation 1.5s ease;
+}
+
+.subTituloHome {
+    font-family: 'Nintendo';
+    color: white;
+    margin-top: 30px;
+    margin-left: 30px;
+    font-size: 2em;
+}
+
+header p {
+    margin-bottom: 50px;
+}
+
+pre {
+    color: rgb(194, 128, 255);
+    text-align: left;
+    font-size: 0.75em;
+    animation: credits-animation 1.325s ease;
+}
+
+pre > a {
+    display: inline-block;
+    color: rgb(194, 128, 255);
+    text-decoration: none;
+    animation: link-github-animation 3s ease infinite, glow 1.5s ease-in-out infinite alternate;
+}
+
+pre > a:hover {
+    text-decoration: underline;
+}
+
+#finder {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    margin: 15px;
+    height: 50px;
+    background-color: none;
+    justify-content: center;
+}
+
+button {
+    background-color: transparent;
+    border: none;
+}
+
+#pokemonFinder {
+    width: 66%;
+    height: 50px;
+    padding: 10px;
+    background-color: #222222;
+    border: none;
+    border-radius: 40px;
+    color: white;
+    font-size: 1.25em;
+    transition: transform 0.3s ease;
+}
+
+#pokemonFinder:focus {
+    transform: translateY(-3px);
+}
+
+#pokemonFinderButton {
+    background-color: #222222;
+    padding: 11px;
+    border-radius: 50%;
+    color: white;
+    transition: transform 0.1s ease, background-color 0.1s ease;
+}
+
+#pokemonFinderButton:hover {
+    background-color: #444444;
+    transform: scale(1.1);
+}
+
+@media (min-width: 768px) {
+    div#title {
+        height: 300px;
+    }
+
+    #tituloHome {
+        font-size: 8em;
+    }
+
+    pre {
+        font-size: 1.25em;
+    }
+
+    input#pokemonFinder {
+        width: 33%;
+    }
+}
+
+/* POKÉDEX */
+
+.pokedex {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 15px;
+    padding: 30px;
+}
+
+.pokedex p {
+    font-family: 'Pokemon-text';
+}
+
+#divBotao {
+    display: flex;
+    justify-content: center;
+    gap: 30px;
+}
+
+#verMais, #verMenos {
+    background-color: rgb(72, 23, 118);
+    color: white;
+
+    font-family: monospace;
+    font-weight: bold;
+    font-size: 1.5em;
+
+    width: 40%;
+    max-width: 300px;
+    min-width: 50px;
+    aspect-ratio: 14 / 1;
+
+    margin: 30px 0;
+    padding: 7px;
+
+    border: 3px solid white;
+    border-radius: 10px;
+
+    transition: transform 0.3s ease, background-color 0.3s ease;
+}
+
+#verMais:hover, #verMenos:hover {
+    background-color: white;
+    color: black;
+    transform: translateY(-0.25px);
+}

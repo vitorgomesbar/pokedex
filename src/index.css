@@ -1,111 +1,99 @@
-:root {
-  --text: #6b6375;
-  --text-h: #08060d;
-  --bg: #fff;
-  --border: #e5e4e7;
-  --code-bg: #f4f3ec;
-  --accent: #aa3bff;
-  --accent-bg: rgba(170, 59, 255, 0.1);
-  --accent-border: rgba(170, 59, 255, 0.5);
-  --social-bg: rgba(244, 243, 236, 0.5);
-  --shadow:
-    rgba(0, 0, 0, 0.1) 0 10px 15px -3px, rgba(0, 0, 0, 0.05) 0 4px 6px -2px;
+/* FONTES */
 
-  --sans: system-ui, 'Segoe UI', Roboto, sans-serif;
-  --heading: system-ui, 'Segoe UI', Roboto, sans-serif;
-  --mono: ui-monospace, Consolas, monospace;
-
-  font: 18px/145% var(--sans);
-  letter-spacing: 0.18px;
-  color-scheme: light dark;
-  color: var(--text);
-  background: var(--bg);
-  font-synthesis: none;
-  text-rendering: optimizeLegibility;
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
-
-  @media (max-width: 1024px) {
-    font-size: 16px;
-  }
+@font-face {
+  font-family: 'Pokemon-title';
+  src: url('./assets/fonts/Ketchum\ Italic.otf');
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --text: #9ca3af;
-    --text-h: #f3f4f6;
-    --bg: #16171d;
-    --border: #2e303a;
-    --code-bg: #1f2028;
-    --accent: #c084fc;
-    --accent-bg: rgba(192, 132, 252, 0.15);
-    --accent-border: rgba(192, 132, 252, 0.5);
-    --social-bg: rgba(47, 48, 58, 0.5);
-    --shadow:
-      rgba(0, 0, 0, 0.4) 0 10px 15px -3px, rgba(0, 0, 0, 0.25) 0 4px 6px -2px;
-  }
-
-  #social .button-icon {
-    filter: invert(1) brightness(2);
-  }
+@font-face {
+    font-family: 'Pokemon-text';
+    src: url('./assets/fonts/Pokemon\ Classic.ttf');
 }
 
-#root {
-  width: 1126px;
-  max-width: 100%;
-  margin: 0 auto;
-  text-align: center;
-  border-inline: 1px solid var(--border);
-  min-height: 100svh;
-  display: flex;
-  flex-direction: column;
-  box-sizing: border-box;
+/* ROOT */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
 }
 
 body {
-  margin: 0;
+    background-image: linear-gradient(to bottom, rgb(106, 36, 172), rgb(72, 23, 118));
+    height: 100%;
+    min-height: 100vh;
 }
 
-h1,
-h2 {
-  font-family: var(--heading);
-  font-weight: 500;
-  color: var(--text-h);
+/* TIPOS DE POKEMON */
+
+.grass {
+    background-image: linear-gradient(to right, #CCFFC5, #63BC5A);
 }
 
-h1 {
-  font-size: 56px;
-  letter-spacing: -1.68px;
-  margin: 32px 0;
-  @media (max-width: 1024px) {
-    font-size: 36px;
-    margin: 20px 0;
-  }
-}
-h2 {
-  font-size: 24px;
-  line-height: 118%;
-  letter-spacing: -0.24px;
-  margin: 0 0 8px;
-  @media (max-width: 1024px) {
-    font-size: 20px;
-  }
-}
-p {
-  margin: 0;
+.poison {
+    background-image: linear-gradient(to right, #F1C6FF, #B567CE);
 }
 
-code,
-.counter {
-  font-family: var(--mono);
-  display: inline-flex;
-  border-radius: 4px;
-  color: var(--text-h);
+.fire {
+    background-image: linear-gradient(to right, #FFD5B5, #FF9D55);
 }
 
-code {
-  font-size: 15px;
-  line-height: 135%;
-  padding: 4px 8px;
-  background: var(--code-bg);
+.flying {
+    background-image: linear-gradient(to right, #C4DBFF, #89AAE3);
+}
+
+.water {
+    background-image: linear-gradient(to right, #C3E0FF, #5090D6);
+}
+
+.bug {
+    background-image: linear-gradient(to right, #D9F898, #91C12F);
+}
+
+.normal {
+    background-image: linear-gradient(to right, #CDD9E4, #919AA2);
+}
+
+.electric {
+    background-image: linear-gradient(to right, #FEEC95, #F4D23C);
+}
+
+.ground {
+    background-image: linear-gradient(to right, #FFD9C5, #D97845);
+}
+
+.fairy {
+    background-image: linear-gradient(to right, #FFCCFB, #EC8FE6);
+}
+
+.fighting {
+    background-image: linear-gradient(to right, #FAB9CC, #CE416B);
+}
+
+.psychic {
+    background-image: linear-gradient(to right, #FEB3B7, #FA7179);
+}
+
+.rock {
+    background-image: linear-gradient(to right, #F7E8BB, #C5B78C);
+}
+
+.steel {
+    background-image: linear-gradient(to right, #B0D9E8, #5A8EA2);
+}
+
+.ice {
+    background-image: linear-gradient(to right, #C0FCF4, #73CEC0);
+}
+
+.ghost {
+    background-image: linear-gradient(to right, #C4D3FC, #5269AD);
+}
+
+.dragon {
+    background-image: linear-gradient(to right, #BADEFF, #0B6DC3);
+}
+
+.dark {
+    background-image: linear-gradient(to right, #CEC5DD, #5A5465);
 }

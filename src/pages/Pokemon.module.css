@@ -1,0 +1,222 @@
+/* FONTES */
+
+@import url('https://fonts.googleapis.com/css2?family=Caveat:wght@400..700&family=Nata+Sans:wght@100..900&display=swap');
+
+/* ANIMAÇÕES */
+
+.visivel {
+    opacity: 1;
+}
+
+.escondido {
+    opacity: 0;
+    pointer-events: none;
+}
+
+/* NAVEGAÇÃO */
+
+#voltarHome {
+    background-color: white;
+    border-radius: 50%;
+    padding: 10px;
+    margin: 10px 0 10px 10px;
+}
+
+#voltarHome:hover {
+    background-color: #999999;
+}
+
+#main {
+    width: 100%;
+}
+
+/* POKÉMON CARD */
+
+#pokemonCard {
+    width: 75%;
+    min-width: 300px;
+    max-width: 500px;
+
+    background-color: #232323;
+    border: 2px solid #232323;
+
+    margin: 0 auto 25px auto;
+}
+
+@media (min-width: 768px) {
+    #main {
+        display: flex;
+        justify-content: center;
+        gap: 1%;
+        align-items: center;
+    }
+
+    #pokemonCard {
+        margin: 0;
+        width: 40%;
+    }
+}
+
+#pokemonCardDivUm {
+    background-color: #474747;
+    container-type: inline-size;
+    position: relative;
+    width: 100%;
+    aspect-ratio: 16 / 9;
+}
+
+#pokemonId {
+    position: absolute;
+    top: 40%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    z-index: 1;
+    color: #616161;
+    font-size: 50cqw;
+}
+
+#pokemonImage {
+    display: block;
+    height: 100%;
+    min-width: 200px;
+    max-width: 500px;
+    position: absolute;
+    transform: translate(-50%, -50%);
+    transition: transform 0.6s ease;
+    top: 50%;
+    left: 50%;
+    z-index: 1;
+}
+
+#pokemonCardDivUm:hover #pokemonImage {
+    transform: translate(-50%, -50%) scale(1.1);
+}
+
+#pokemonCardDivUm, #pokemonCardDivDois, #pokemonCardDivDoisHabilidade {
+    padding: 20px;
+}
+
+#cardDivDoisPai {
+    width: 100%;
+    min-height: 168px;
+    overflow-y: auto;
+
+    background-color: #232323;
+
+    position: relative;
+}
+
+#pokemonCardDivDois, #pokemonCardDivDoisHabilidade {
+    width: 100%;
+    height: 100%;
+
+    background-color: #232323;
+    color: white;
+
+    font-family: monospace;
+
+    position: absolute;
+    transition: opacity 0.5s ease;
+}
+
+.articleH2 {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 20px;
+    font-size: 1rem;
+}
+
+.article {
+    display: flex;
+    gap: 20px;
+    font-size: 1.2em;
+}
+
+.article:has(div) {
+    gap: 80px;
+}
+
+#tipo {
+    display: flex;
+    gap: 5px;
+    margin-bottom: 15px;
+}
+
+#tipo > p {
+    padding: 2px 5px;
+    border-radius: 5px;
+    color: black;
+}
+
+#pokemonCardDivDoisHabilidade {
+    font-size: 1rem;
+}
+
+#habilidadeHeader {
+    display: flex;
+    justify-content: space-between;
+
+    color: #616161;
+
+    height: 40px;
+}
+
+#habilidadeFechar {
+    display: flex;
+
+    position: absolute;
+    top: 0;
+    right: 0;
+
+    background-color: black;
+
+    padding: 5px;
+}
+
+/* STATUS */
+
+#pokemonStatus {
+    display: flex;
+    flex-direction: column;
+    gap: 25px;
+
+    font-family: 'Trebuchet MS', 'Lucida Sans Unicode', 'Lucida Grande', 'Lucida Sans', Arial, sans-serif;
+    color: white;
+
+    width: 95%;
+    min-width: 300px;
+    max-width: 500px;
+    
+    margin: auto;
+    padding: 15px;
+}
+
+@media (min-width: 768px) {
+    #pokemonStatus {
+        width: 40%;
+        margin: 0;
+    }
+}
+
+.statusText {
+    color: black;
+
+    font-size: 1rem;
+
+    margin-bottom: 10px;
+}
+
+#status {
+    display: flex;
+    flex-direction: row;
+    justify-content: space-around;
+    gap: 10px;
+
+    background-color: #30A7D7;
+
+    text-align: center;
+    font-size: 1.5em;
+
+    padding: 15px;
+    border-radius: 10px;
+}
