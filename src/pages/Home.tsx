@@ -20,7 +20,7 @@ export function Home() {
     // Armazena toda a API da Pokédex
     const [pokedex, setPokedex] = useState<Pokemon[] | null>(null)
 
-    // Valor digitado pelo usuário na barra de pesquisa
+    // Pokémon/ID digitado pelo usuário na barra de pesquisa
     const [pokemonSearch, setPokemonSearch] = useState('')
 
     const navigate = useNavigate()
@@ -30,18 +30,20 @@ export function Home() {
         async function getPokedex() {
             const response = await fetch('https://pokeapi.co/api/v2/pokemon?limit=1350')
             const data = await response.json()
+
+            // Filtra o conteúdo da API para só permitir pokemons até o ID 1025, evitando armazenar também pokémons mega e variações regionais
             const dataFiltrada = data.results.filter((pokemon: Pokemon) => Number(pokemon.url.split('/').at(-2)) <= 1025)
             setPokedex(dataFiltrada)
         }
         getPokedex()
     }, [])
 
-    // Botão 'Ver mais'
+    // Botão 'Ver mais' no fim da página para adicionar mais 21 pokémons na tela
     function verMais() {
         setLimite(prev => prev + 21)
     }
 
-    // Botão 'Ver menos'
+    // Botão 'Ver menos' no fim da página para voltar a mostrar apenas 21 pokémons na tela
     function verMenos() {
         setLimite(21)
     }
@@ -49,9 +51,10 @@ export function Home() {
     // Redireciona o usuário para a página do pokémon que ele pesquisou
     function pesquisarPokemon() {
         if (!pokedex) {
-            return <body style={{height: '100vh'}}></body>
+            return <div style={{height: '100vh'}}/>
         }
-
+        
+        // Filtra o que o usuário digitou para evitar erros de digitação como letras maiúsculas e espaços a mais
         const search = pokemonSearch.toLowerCase().trim()
 
         if (search === '') {

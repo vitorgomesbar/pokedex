@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react'
 import styles from './PokemonCard.module.css'
+import { Link } from 'react-router-dom'
 
 type Pokemon = {
     url: string
@@ -19,7 +20,7 @@ export function PokemonCard({ pokemon }: Props) {
             setPokemonData(data)
         }
         getPokemon()
-        }, [])
+    }, [])
 
     if (!pokemonData) {
         return null
@@ -41,7 +42,7 @@ export function PokemonCard({ pokemon }: Props) {
         <div className={styles.card}>
             <img src={pokemonData.sprites.front_default} alt={pokemonData.name} />
             <div className={styles.pokemonInfo}>
-                <a className={styles.name} href={`/pokemon/${pokemonData.id}`}>{pokemonData.name.charAt(0).toUpperCase() + pokemonData.name.slice(1)}</a>
+                <Link className={styles.name} to={`/pokemon/${pokemonData.id}`}>{pokemonData.name.charAt(0).toUpperCase() + pokemonData.name.slice(1)}</Link>
                 <p className={pokemonData.types[0].type.name}>{pokemonData.types[0].type.name}</p>
                 <p className={pokemonData.types[1]?.type.name}>{pokemonData.types[1]?.type.name}</p>
                 <p id={styles.pokemonNumber}>{pokemonId}</p>
